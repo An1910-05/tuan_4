@@ -1,0 +1,44 @@
+@model Product
+@using tuan_3.Utility
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    bool isAdmin = User.IsInRole(SD.Role_Admin);
+}
+
+<h1 class="apple-page-title">@Model.Name</h1>
+<p class="apple-page-subtitle">Chi tiết sản phẩm</p>
+
+<div class="apple-card" style="max-width:560px; margin:0 auto;">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" class="apple-card-img" alt="@Model.Name" />
+    }
+    <div class="apple-card-body">
+        <p class="apple-card-text"><strong>Giá:</strong> @Model.Price.ToString("N0") ₫</p>
+        <p class="apple-card-text"><strong>Mô tả:</strong> @Model.Description</p>
+        <p class="apple-card-text"><strong>Danh mục:</strong> @(Model.Category?.Name ?? "Không xác định")</p>
+    </div>
+</div>
+
+@if (Model.ProductImages != null && Model.ProductImages.Any())
+{
+    <div style="text-align:center; margin-top:32px;">
+        <h3 style="font-size:1.2rem; color:#86868b; font-weight:400;">Ảnh phụ</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px;">
+            @foreach (var img in Model.ProductImages)
+            {
+                <img src="@img.Url" alt="Ảnh phụ" class="product-img-sub" />
+            }
+        </div>
+    </div>
+}
+
+<div class="apple-btn-group" style="margin-top:32px;">
+    @if (isAdmin)
+    {
+        <a asp-action="Update" asp-route-id="@Model.Id" class="blob-btn blob-btn--dark">Sửa</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="blob-btn blob-btn--red">Xóa</a>
+    }
+    <a asp-action="Index" class="blob-btn blob-btn--gray">Quay lại danh sách</a>
+</div>

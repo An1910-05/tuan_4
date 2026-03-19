@@ -1,0 +1,28 @@
+@model Category
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div style="max-width:440px;margin:0 auto;">
+    <div style="margin-bottom:24px;">
+        <a asp-action="Index" style="color:#0071e3;font-size:0.9rem;">&larr; Quay lại danh sách</a>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#ff3b30;margin-top:8px;margin-bottom:0;">Xóa danh mục</h2>
+    </div>
+
+    <div class="apple-card apple-card-body" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">&#128193;</div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:8px;">@Model.Name</h3>
+
+        <div class="apple-alert-danger" style="text-align:left;margin-bottom:20px;">
+            &#9888; Xóa danh mục sẽ xóa tất cả sản phẩm thuộc danh mục này. Hành động không thể hoàn tác.
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:center;">
+            <form asp-action="DeleteConfirmed" method="post">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="apple-btn apple-btn-danger">Xác nhận xóa</button>
+            </form>
+            <a asp-action="Index" class="apple-btn apple-btn-outline">Hủy</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="apple-form-card" style="max-width:460px;">
+    <h2>Đăng nhập</h2>
+    <p class="apple-form-subtitle">Chào mừng bạn trở lại</p>
+    <form id="account" method="post">
+        <div asp-validation-summary="ModelOnly" class="apple-alert-danger" role="alert"></div>
+
+        <div class="apple-input-group">
+            <label asp-for="Input.Email" class="apple-input-label"></label>
+            <input asp-for="Input.Email" class="apple-input" autocomplete="username" placeholder="example@email.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="Input.Password" class="apple-input-label"></label>
+            <input asp-for="Input.Password" class="apple-input" autocomplete="current-password" type="password" placeholder="Mật khẩu" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:#1d1d1f;cursor:pointer;">
+                <input asp-for="Input.RememberMe" class="form-check-input" style="margin:0;" />
+                @Html.DisplayNameFor(m => m.Input.RememberMe)
+            </label>
+        </div>
+
+        <button id="login-submit" type="submit" class="apple-btn apple-btn-primary" style="width:100%;padding:16px;">
+            Đăng nhập
+        </button>
+
+        <div style="text-align:center;margin-top:20px;font-size:0.9rem;color:#86868b;">
+            Chưa có tài khoản?
+            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" style="color:#0071e3;">Đăng ký ngay</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

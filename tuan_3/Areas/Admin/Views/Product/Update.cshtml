@@ -1,0 +1,92 @@
+@model Product
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<div style="max-width:680px;">
+    <div style="margin-bottom:24px;">
+        <a asp-action="Index" style="color:#0071e3;font-size:0.9rem;">&larr; Quay lại danh sách</a>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-top:8px;margin-bottom:0;">Sửa: @Model.Name</h2>
+    </div>
+
+    <div class="apple-card apple-card-body">
+        <form asp-action="Update" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="apple-alert-danger"></div>
+
+            <div class="apple-input-group">
+                <label asp-for="Name" class="apple-input-label">Tên sản phẩm</label>
+                <input asp-for="Name" class="apple-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Price" class="apple-input-label">Giá (VNĐ)</label>
+                <input asp-for="Price" class="apple-input" type="number" min="0" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Description" class="apple-input-label">Mô tả</label>
+                <textarea asp-for="Description" class="apple-input" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="CategoryId" class="apple-input-label">Danh mục</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="apple-select"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label class="apple-input-label">Ảnh đại diện hiện tại</label>
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:10px;">
+                        <img src="@Model.ImageUrl" alt="Ảnh đại diện" style="width:80px;height:80px;object-fit:cover;border-radius:10px;border:1px solid #e8e8ed;" />
+                        <form asp-action="DeleteMainImage" method="post" style="margin:0;">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <button type="submit" class="apple-btn apple-btn-danger apple-btn-sm"
+                                    onclick="return confirm('Xóa ảnh đại diện?')">Xóa ảnh</button>
+                        </form>
+                    </div>
+                }
+                <input type="file" name="imageFile" accept="image/*" class="apple-file-input" />
+            </div>
+
+            @if (Model.ProductImages != null && Model.ProductImages.Any())
+            {
+                <div class="apple-input-group">
+                    <label class="apple-input-label">Ảnh phụ</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+                        @foreach (var img in Model.ProductImages)
+                        {
+                            <div style="position:relative;">
+                                <img src="@img.Url" class="product-img-sub" alt="Ảnh phụ" />
+                                <form asp-action="DeleteSubImage" method="post" style="position:absolute;top:-6px;right:-6px;margin:0;">
+                                    <input type="hidden" name="imageId" value="@img.Id" />
+                                    <input type="hidden" name="productId" value="@Model.Id" />
+                                    <button type="submit" style="width:20px;height:20px;border-radius:50%;background:#ff3b30;border:none;color:#fff;cursor:pointer;font-size:0.65rem;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;">&#10005;</button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="apple-input-group">
+                <label class="apple-input-label">Thêm ảnh phụ mới</label>
+                <input type="file" name="imageFiles" accept="image/*" multiple class="apple-file-input" />
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:24px;">
+                <button type="submit" class="apple-btn apple-btn-primary">Lưu thay đổi</button>
+                <a asp-action="Index" class="apple-btn apple-btn-outline">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

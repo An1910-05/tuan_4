@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+<h2 style="font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-bottom:8px;">Tổng quan</h2>
+<p style="color:#86868b;margin-bottom:32px;">Chào mừng đến trang quản trị Cửa hàng trực tuyến.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-bottom:40px;">
+    <div class="apple-card" style="padding:28px;text-align:center;">
+        <div style="font-size:2.5rem;font-weight:700;color:#0071e3;">@ViewBag.ProductCount</div>
+        <div style="color:#86868b;font-size:0.9rem;margin-top:6px;">Sản phẩm</div>
+        <a asp-area="Admin" asp-controller="Product" asp-action="Index"
+           style="display:inline-block;margin-top:14px;font-size:0.8rem;color:#0071e3;">Xem tất cả &rarr;</a>
+    </div>
+    <div class="apple-card" style="padding:28px;text-align:center;">
+        <div style="font-size:2.5rem;font-weight:700;color:#34c759;">@ViewBag.CategoryCount</div>
+        <div style="color:#86868b;font-size:0.9rem;margin-top:6px;">Danh mục</div>
+        <a asp-area="Admin" asp-controller="Category" asp-action="Index"
+           style="display:inline-block;margin-top:14px;font-size:0.8rem;color:#0071e3;">Xem tất cả &rarr;</a>
+    </div>
+</div>
+
+<h3 style="font-size:1.1rem;font-weight:700;color:#1d1d1f;margin-bottom:16px;">Thao tác nhanh</h3>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <a asp-area="Admin" asp-controller="Product" asp-action="Add" class="apple-btn apple-btn-primary apple-btn-sm">
+        + Thêm sản phẩm
+    </a>
+    <a asp-area="Admin" asp-controller="Category" asp-action="Add" class="apple-btn apple-btn-outline apple-btn-sm">
+        + Thêm danh mục
+    </a>
+</div>

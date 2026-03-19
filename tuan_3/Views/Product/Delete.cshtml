@@ -1,0 +1,34 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="apple-form-card" style="max-width:500px;">
+    <h2>Xóa sản phẩm?</h2>
+    <p class="apple-form-subtitle">Hành động này không thể hoàn tác.</p>
+
+    <div class="apple-alert-danger">
+        Bạn có chắc chắn muốn xóa sản phẩm <strong>@Model.Name</strong>?
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div style="text-align:center; margin-bottom:20px;">
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="img-preview" />
+        </div>
+    }
+
+    <div style="text-align:center; margin-bottom:20px;">
+        <p class="apple-card-text"><strong>Giá:</strong> @Model.Price.ToString("N0") ₫</p>
+        <p class="apple-card-text"><strong>Danh mục:</strong> @(Model.Category?.Name ?? "Không xác định")</p>
+    </div>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="apple-btn-group">
+            <button type="submit" class="blob-btn blob-btn--red">Xác nhận xóa</button>
+                <a asp-action="Index" class="blob-btn blob-btn--gray">Hủy</a>
+        </div>
+    </form>
+</div>

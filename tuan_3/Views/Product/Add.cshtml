@@ -1,0 +1,59 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<div class="apple-form-card">
+    <h2>Thêm sản phẩm</h2>
+    <p class="apple-form-subtitle">Điền thông tin sản phẩm mới</p>
+
+    <form asp-action="Add" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="apple-input-group">
+            <label asp-for="Name" class="apple-input-label">Tên sản phẩm</label>
+            <input asp-for="Name" class="apple-input" placeholder="Nhập tên sản phẩm" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="Price" class="apple-input-label">Giá</label>
+            <input asp-for="Price" class="apple-input" type="number" step="any" min="0" placeholder="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '')" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="Description" class="apple-input-label">Mô tả</label>
+            <textarea asp-for="Description" class="apple-input" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="CategoryId" class="apple-input-label">Danh mục</label>
+            <select asp-for="CategoryId" asp-items="@ViewBag.Categories" class="apple-select">
+                <option value="">-- Chọn danh mục --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label class="apple-input-label">Ảnh đại diện</label>
+            <input type="file" name="imageFile" class="apple-file-input" accept="image/*" />
+        </div>
+
+        <div class="apple-input-group">
+            <label class="apple-input-label">Ảnh phụ (có thể chọn nhiều)</label>
+            <input type="file" name="imageFiles" class="apple-file-input" accept="image/*" multiple />
+        </div>
+
+        <div class="apple-btn-group">
+            <button type="submit" class="blob-btn blob-btn--blue">Thêm sản phẩm</button>
+            <a asp-action="Index" class="blob-btn blob-btn--gray">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

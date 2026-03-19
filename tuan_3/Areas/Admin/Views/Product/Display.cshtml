@@ -1,0 +1,45 @@
+@model Product
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<div style="max-width:600px;">
+    <div style="margin-bottom:24px;">
+        <a asp-action="Index" style="color:#0071e3;font-size:0.9rem;">&larr; Quay lại danh sách</a>
+    </div>
+
+    <div class="apple-card" style="overflow:hidden;">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="apple-card-img" />
+        }
+        <div class="apple-card-body">
+            <span class="apple-badge" style="margin-bottom:12px;display:inline-block;">@Model.Category?.Name</span>
+            <h2 class="apple-card-title" style="font-size:1.6rem;">@Model.Name</h2>
+            <p class="apple-card-text"><strong>Giá:</strong> <span style="color:#bf4800;font-weight:700;">@Model.Price.ToString("N0") ₫</span></p>
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <p class="apple-card-text"><strong>Mô tả:</strong> @Model.Description</p>
+            }
+
+            @if (Model.ProductImages != null && Model.ProductImages.Any())
+            {
+                <div style="margin-top:20px;">
+                    <p style="font-weight:600;font-size:0.85rem;color:#86868b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Ảnh phụ</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        @foreach (var img in Model.ProductImages)
+                        {
+                            <img src="@img.Url" class="product-img-sub" alt="Ảnh phụ" />
+                        }
+                    </div>
+                </div>
+            }
+
+            <div style="display:flex;gap:12px;margin-top:24px;">
+                <a asp-action="Update" asp-route-id="@Model.Id" class="apple-btn apple-btn-dark apple-btn-sm">Chỉnh sửa</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="apple-btn apple-btn-danger apple-btn-sm">Xóa</a>
+                <a asp-action="Index" class="apple-btn apple-btn-ghost apple-btn-sm">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="apple-hero">
+    <h1>Cửa hàng trực tuyến.</h1>
+    <p class="hero-sub">Khám phá các sản phẩm chất lượng với giá tốt nhất.</p>
+    <div class="apple-btn-group">
+        <a asp-controller="Product" asp-action="Index" class="blob-btn blob-btn--blue">Xem tất cả sản phẩm</a>
+        <a asp-controller="Categories" asp-action="Index" class="blob-btn blob-btn--dark">Xem danh mục</a>
+    </div>
+</div>
+
+<h2 class="section-title">Sản phẩm nổi bật</h2>
+
+<div class="product-grid">
+    @foreach (var product in Model)
+    {
+        <a asp-controller="Product" asp-action="Display" asp-route-id="@product.Id" class="product-card">
+            <div class="product-card__img-wrap">
+                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                {
+                    <img src="@product.ImageUrl" alt="@product.Name" />
+                }
+                else
+                {
+                    <div class="product-card__no-img">Chưa có ảnh</div>
+                }
+                <span class="product-card__category">@(product.Category?.Name ?? "Chưa phân loại")</span>
+            </div>
+            <div class="product-card__info">
+                <h3 class="product-card__name">@product.Name</h3>
+                @if (!string.IsNullOrEmpty(product.Description))
+                {
+                    <p class="product-card__desc">@product.Description</p>
+                }
+                <p class="product-card__price">@product.Price.ToString("N0")₫</p>
+            </div>
+        </a>
+    }
+</div>

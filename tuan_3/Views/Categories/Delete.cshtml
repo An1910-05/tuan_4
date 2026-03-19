@@ -1,0 +1,27 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div class="apple-form-card" style="max-width:460px;">
+    <h2>Xóa danh mục?</h2>
+    <p class="apple-form-subtitle">Hành động này không thể hoàn tác.</p>
+
+    <div class="apple-alert-danger">
+        Bạn có chắc chắn muốn xóa danh mục <strong>@Model.Name</strong>? Tất cả sản phẩm thuộc danh mục này cũng có thể bị ảnh hưởng.
+    </div>
+
+    <div style="text-align:center; margin-bottom:20px;">
+        <p class="apple-card-text"><strong>ID:</strong> @Model.Id</p>
+        <p class="apple-card-text"><strong>Tên:</strong> @Model.Name</p>
+    </div>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="apple-btn-group">
+            <button type="submit" class="blob-btn blob-btn--red">Xác nhận xóa</button>
+            <a asp-action="Index" class="blob-btn blob-btn--gray">Hủy</a>
+        </div>
+    </form>
+</div>

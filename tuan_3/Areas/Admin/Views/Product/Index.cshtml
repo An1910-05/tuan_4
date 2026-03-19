@@ -1,0 +1,53 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    <div>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-bottom:4px;">Sản phẩm</h2>
+        <p style="color:#86868b;font-size:0.9rem;margin:0;">Tổng cộng @Model.Count() sản phẩm</p>
+    </div>
+    <a asp-action="Add" class="apple-btn apple-btn-primary apple-btn-sm">+ Thêm sản phẩm</a>
+</div>
+
+<div class="apple-card" style="overflow:hidden;">
+    <table class="apple-table" style="margin:0;">
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Mô tả</th>
+                <th style="text-align:right;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Name" class="product-img-thumb" />
+                        }
+                        else
+                        {
+                            <div style="width:56px;height:56px;background:#f5f5f7;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#aeaeb2;font-size:1.2rem;">&#128247;</div>
+                        }
+                    </td>
+                    <td style="font-weight:600;">@product.Name</td>
+                    <td><span class="apple-badge">@product.Category?.Name</span></td>
+                    <td style="color:#bf4800;font-weight:600;">@product.Price.ToString("N0") ₫</td>
+                    <td style="color:#86868b;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@product.Description</td>
+                    <td style="text-align:right;white-space:nowrap;">
+                        <a asp-action="Display" asp-route-id="@product.Id" class="blob-btn blob-btn--blue blob-btn--sm">Chi tiết</a>
+                        <a asp-action="Update" asp-route-id="@product.Id" class="blob-btn blob-btn--dark blob-btn--sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@product.Id" class="blob-btn blob-btn--red blob-btn--sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,72 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="apple-form-card" style="max-width:520px;">
+        <h2>Tạo tài khoản</h2>
+        <p class="apple-form-subtitle">Đăng ký để mua sắm tại Cửa hàng</p>
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <div asp-validation-summary="ModelOnly" class="apple-alert-danger" role="alert"></div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.FullName" class="apple-input-label"></label>
+                <input asp-for="Input.FullName" class="apple-input" placeholder="Nguyễn Văn A" />
+                <span asp-validation-for="Input.FullName" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.Email" class="apple-input-label"></label>
+                <input asp-for="Input.Email" class="apple-input" autocomplete="username" placeholder="example@email.com" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.Address" class="apple-input-label"></label>
+                <input asp-for="Input.Address" class="apple-input" placeholder="123 Đường ABC, TP.HCM" />
+                <span asp-validation-for="Input.Address" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.Age" class="apple-input-label"></label>
+                <input asp-for="Input.Age" class="apple-input" type="number" min="1" max="120" placeholder="25" />
+                <span asp-validation-for="Input.Age" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.Password" class="apple-input-label"></label>
+                <input asp-for="Input.Password" class="apple-input" autocomplete="new-password" type="password" placeholder="Ít nhất 6 ký tự" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.ConfirmPassword" class="apple-input-label"></label>
+                <input asp-for="Input.ConfirmPassword" class="apple-input" autocomplete="new-password" type="password" placeholder="Nhập lại mật khẩu" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Input.Role" class="apple-input-label">Vai trò</label>
+                <select asp-for="Input.Role" asp-items="@(ViewData["RoleList"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)" class="apple-select">
+                    <option value="">-- Mặc định: Khách hàng --</option>
+                </select>
+                <span asp-validation-for="Input.Role" class="text-danger"></span>
+            </div>
+
+            <div style="margin-top:28px;">
+                <button id="registerSubmit" type="submit" class="apple-btn apple-btn-primary" style="width:100%;padding:16px;">
+                    Đăng ký
+                </button>
+            </div>
+
+            <div style="text-align:center;margin-top:20px;font-size:0.9rem;color:#86868b;">
+                Đã có tài khoản?
+                <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" style="color:#0071e3;">Đăng nhập</a>
+            </div>
+        </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

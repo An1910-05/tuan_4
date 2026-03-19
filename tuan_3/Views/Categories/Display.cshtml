@@ -1,0 +1,41 @@
+@model Category
+@using tuan_3.Utility
+
+@{
+    ViewData["Title"] = "Chi tiết danh mục";
+    bool isAdmin = User.IsInRole(SD.Role_Admin);
+}
+
+<h1 class="apple-page-title">@Model.Name</h1>
+<p class="apple-page-subtitle">Chi tiết danh mục</p>
+
+<div class="apple-card" style="max-width:500px; margin:0 auto;">
+    <div class="apple-card-body">
+        <p class="apple-card-text"><strong>ID:</strong> @Model.Id</p>
+
+        @if (Model.Products != null && Model.Products.Any())
+        {
+            <h4 style="font-size:1rem; font-weight:600; margin-top:20px; margin-bottom:12px;">Sản phẩm trong danh mục này</h4>
+            @foreach (var product in Model.Products)
+            {
+                <div class="apple-list-item">
+                    <span>@product.Name</span>
+                    <span class="apple-badge">@product.Price.ToString("N0") ₫</span>
+                </div>
+            }
+        }
+        else
+        {
+            <p style="color:#86868b; margin-top:16px;">Chưa có sản phẩm nào trong danh mục này.</p>
+        }
+    </div>
+</div>
+
+<div class="apple-btn-group" style="margin-top:32px;">
+    @if (isAdmin)
+    {
+        <a asp-action="Update" asp-route-id="@Model.Id" class="blob-btn blob-btn--dark">Sửa</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="blob-btn blob-btn--red">Xóa</a>
+    }
+    <a asp-action="Index" class="blob-btn blob-btn--gray">Quay lại danh sách</a>
+</div>

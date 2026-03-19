@@ -1,0 +1,145 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Cập nhật sản phẩm";
+}
+
+<div class="apple-form-card">
+    <h2>Cập nhật sản phẩm</h2>
+    <p class="apple-form-subtitle">Chỉnh sửa thông tin sản phẩm</p>
+
+    @* === PHẦN ẢNH HIỆN TẠI (nằm NGOÀI form chính để tránh nested form) === *@
+    <div class="apple-input-group" style="text-align:center;">
+        <label class="apple-input-label" style="text-align:left;">Ảnh đại diện hiện tại</label>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div style="margin-bottom:10px;">
+                <img src="@Model.ImageUrl" alt="Ảnh hiện tại" class="img-preview" />
+            </div>
+            <form asp-action="DeleteMainImage" asp-route-id="@Model.Id" method="post" style="margin-bottom:16px;">
+                <button type="submit" class="blob-btn blob-btn--red blob-btn--sm" onclick="return confirm('Bạn có chắc muốn xóa ảnh đại diện?')">Xóa ảnh đại diện</button>
+            </form>
+        }
+        else
+        {
+            <p style="color:#86868b; font-size:0.85rem; margin-bottom:16px;">Chưa có ảnh đại diện.</p>
+        }
+    </div>
+
+    <div class="apple-input-group">
+        <label class="apple-input-label">Ảnh phụ hiện tại</label>
+        @if (Model.ProductImages != null && Model.ProductImages.Any())
+        {
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:16px;">
+                @foreach (var img in Model.ProductImages)
+                {
+                    <div style="text-align:center;">
+                        <img src="@img.Url" alt="Ảnh phụ" class="img-preview" style="width:80px; height:80px;" />
+                        <form asp-action="DeleteSubImage" method="post" style="margin-top:4px;">
+                            <input type="hidden" name="imageId" value="@img.Id" />
+                            <input type="hidden" name="productId" value="@Model.Id" />
+                            <button type="submit" style="background:none; border:none; color:#ff3b30; font-size:0.75rem; cursor:pointer; font-weight:600;" onclick="return confirm('Xóa ảnh này?')">✕ Xóa</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p style="color:#86868b; font-size:0.85rem; margin-bottom:16px;">Chưa có ảnh phụ.</p>
+        }
+    </div>
+
+    <hr style="margin-bottom:24px;" />
+
+    @* === FORM CẬP NHẬT CHÍNH (không chứa form lồng) === *@
+    <form asp-action="Update" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="apple-input-group">
+            <label asp-for="Name" class="apple-input-label">Tên sản phẩm</label>
+            <input asp-for="Name" class="apple-input" placeholder="Nhập tên sản phẩm" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="Price" class="apple-input-label">Giá</label>
+            <input asp-for="Price" class="apple-input" type="number" step="any" min="0" placeholder="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '')" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="Description" class="apple-input-label">Mô tả</label>
+            <textarea asp-for="Description" class="apple-input" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group">
+            <label asp-for="CategoryId" class="apple-input-label">Danh mục</label>
+            <select asp-for="CategoryId" asp-items="@ViewBag.Categories" class="apple-select">
+                <option value="">-- Chọn danh mục --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="apple-input-group" style="text-align:center;">
+            <label class="apple-input-label" style="text-align:left;">Thay đổi ảnh đại diện</label>
+            <img id="imagePreview" src="#" alt="Xem trước" class="img-preview" style="display:none; margin-bottom:10px;" />
+            <input type="file" name="imageFile" id="imageFileInput" class="apple-file-input" accept="image/*" />
+            <small class="text-muted" style="display:block; margin-top:6px;">Để trống nếu không muốn thay đổi ảnh</small>
+        </div>
+
+        <div class="apple-input-group">
+            <label class="apple-input-label">Thêm ảnh phụ mới</label>
+            <input type="file" name="imageFiles" id="imageFilesInput" class="apple-file-input" accept="image/*" multiple />
+            <div id="additionalImagesPreview" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; justify-content:center;"></div>
+        </div>
+
+        <div class="apple-btn-group">
+            <button type="submit" class="blob-btn blob-btn--blue">Cập nhật</button>
+            <a asp-action="Index" class="blob-btn blob-btn--gray">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+    <script>
+        document.getElementById('imageFileInput').addEventListener('change', function (event) {
+            var file = event.target.files[0];
+            var preview = document.getElementById('imagePreview');
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'inline-block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        document.getElementById('imageFilesInput').addEventListener('change', function (event) {
+            var container = document.getElementById('additionalImagesPreview');
+            container.innerHTML = '';
+            var files = event.target.files;
+            for (var i = 0; i < files.length; i++) {
+                (function (file) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        var img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'img-preview';
+                        img.style.width = '70px';
+                        img.style.height = '70px';
+                        container.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                })(files[i]);
+            }
+        });
+    </script>
+}

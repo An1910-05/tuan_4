@@ -1,0 +1,62 @@
+@model Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<div style="max-width:620px;">
+    <div style="margin-bottom:24px;">
+        <a asp-action="Index" style="color:#0071e3;font-size:0.9rem;">&larr; Quay lại danh sách</a>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-top:8px;margin-bottom:0;">Thêm sản phẩm mới</h2>
+    </div>
+
+    <div class="apple-card apple-card-body">
+        <form asp-action="Add" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="apple-alert-danger"></div>
+
+            <div class="apple-input-group">
+                <label asp-for="Name" class="apple-input-label">Tên sản phẩm</label>
+                <input asp-for="Name" class="apple-input" placeholder="Nhập tên sản phẩm" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Price" class="apple-input-label">Giá (VNĐ)</label>
+                <input asp-for="Price" class="apple-input" type="number" min="0" placeholder="0" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="Description" class="apple-input-label">Mô tả</label>
+                <textarea asp-for="Description" class="apple-input" rows="3" placeholder="Mô tả sản phẩm..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label asp-for="CategoryId" class="apple-input-label">Danh mục</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="apple-select">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="apple-input-group">
+                <label class="apple-input-label">Ảnh đại diện</label>
+                <input type="file" name="imageFile" accept="image/*" class="apple-file-input" />
+            </div>
+
+            <div class="apple-input-group">
+                <label class="apple-input-label">Ảnh phụ (có thể chọn nhiều)</label>
+                <input type="file" name="imageFiles" accept="image/*" multiple class="apple-file-input" />
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:24px;">
+                <button type="submit" class="apple-btn apple-btn-primary">Thêm sản phẩm</button>
+                <a asp-action="Index" class="apple-btn apple-btn-outline">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,44 @@
+@model IEnumerable<Category>
+@using tuan_3.Utility
+
+@{
+    ViewData["Title"] = "Danh sách danh mục";
+    bool isAdmin = User.IsInRole(SD.Role_Admin);
+}
+
+<h1 class="apple-page-title">Danh mục.</h1>
+<p class="apple-page-subtitle">Các danh mục sản phẩm trong cửa hàng</p>
+
+@if (isAdmin)
+{
+    <div style="text-align:right; margin-bottom:24px;">
+        <a asp-action="Add" class="blob-btn blob-btn--green">+ Thêm danh mục mới</a>
+    </div>
+}
+
+<table class="apple-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên danh mục</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td style="color:#86868b;">@category.Id</td>
+                <td style="font-weight:600;">@category.Name</td>
+                <td style="white-space:nowrap; text-align:right;">
+                    <a asp-action="Display" asp-route-id="@category.Id" class="blob-btn blob-btn--blue blob-btn--sm">Chi tiết</a>
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Update" asp-route-id="@category.Id" class="blob-btn blob-btn--dark blob-btn--sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@category.Id" class="blob-btn blob-btn--red blob-btn--sm">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

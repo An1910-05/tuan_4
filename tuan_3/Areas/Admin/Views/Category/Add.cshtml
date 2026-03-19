@@ -1,0 +1,32 @@
+@model Category
+@{
+    ViewData["Title"] = "Thêm danh mục";
+}
+
+<div style="max-width:480px;">
+    <div style="margin-bottom:24px;">
+        <a asp-action="Index" style="color:#0071e3;font-size:0.9rem;">&larr; Quay lại danh sách</a>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-top:8px;margin-bottom:0;">Thêm danh mục mới</h2>
+    </div>
+
+    <div class="apple-card apple-card-body">
+        <form asp-action="Add" method="post">
+            <div asp-validation-summary="ModelOnly" class="apple-alert-danger"></div>
+
+            <div class="apple-input-group">
+                <label asp-for="Name" class="apple-input-label">Tên danh mục</label>
+                <input asp-for="Name" class="apple-input" placeholder="Ví dụ: Điện thoại" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:24px;">
+                <button type="submit" class="apple-btn apple-btn-primary">Thêm danh mục</button>
+                <a asp-action="Index" class="apple-btn apple-btn-outline">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

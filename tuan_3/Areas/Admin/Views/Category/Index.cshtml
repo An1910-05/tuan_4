@@ -1,0 +1,42 @@
+@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    <div>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#1d1d1f;margin-bottom:4px;">Danh mục</h2>
+        <p style="color:#86868b;font-size:0.9rem;margin:0;">Tổng cộng @Model.Count() danh mục</p>
+    </div>
+    <a asp-action="Add" class="apple-btn apple-btn-primary apple-btn-sm">+ Thêm danh mục</a>
+</div>
+
+<div class="apple-card" style="overflow:hidden;">
+    <table class="apple-table" style="margin:0;">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Tên danh mục</th>
+                <th>Số sản phẩm</th>
+                <th style="text-align:right;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td style="color:#86868b;">@category.Id</td>
+                    <td style="font-weight:600;">@category.Name</td>
+                    <td>
+                        <span class="apple-badge">@(category.Products?.Count ?? 0) sản phẩm</span>
+                    </td>
+                    <td style="text-align:right;white-space:nowrap;">
+                        <a asp-action="Display" asp-route-id="@category.Id" class="blob-btn blob-btn--blue blob-btn--sm">Chi tiết</a>
+                        <a asp-action="Update" asp-route-id="@category.Id" class="blob-btn blob-btn--dark blob-btn--sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@category.Id" class="blob-btn blob-btn--red blob-btn--sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

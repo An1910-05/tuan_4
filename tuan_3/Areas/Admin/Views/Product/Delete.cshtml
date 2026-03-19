@@ -1,0 +1,34 @@
+@model Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div style="max-width:480px;margin:0 auto;">
+    <div style="margin-bottom:24px;">
+        <a asp-action="Index" style="color:#0071e3;font-size:0.9rem;">&larr; Quay lại danh sách</a>
+        <h2 style="font-size:1.8rem;font-weight:700;color:#ff3b30;margin-top:8px;margin-bottom:0;">Xóa sản phẩm</h2>
+    </div>
+
+    <div class="apple-card apple-card-body" style="text-align:center;">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Name"
+                 style="width:120px;height:120px;object-fit:cover;border-radius:16px;margin-bottom:16px;" />
+        }
+        <h3 style="font-size:1.3rem;font-weight:700;color:#1d1d1f;margin-bottom:8px;">@Model.Name</h3>
+        <p style="color:#86868b;margin-bottom:4px;">@Model.Category?.Name</p>
+        <p style="color:#bf4800;font-weight:700;font-size:1.1rem;margin-bottom:20px;">@Model.Price.ToString("N0") ₫</p>
+
+        <div class="apple-alert-danger" style="text-align:left;margin-bottom:20px;">
+            &#9888; Bạn có chắc chắn muốn xóa sản phẩm này? Hành động này không thể hoàn tác.
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:center;">
+            <form asp-action="DeleteConfirmed" method="post">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="apple-btn apple-btn-danger">Xác nhận xóa</button>
+            </form>
+            <a asp-action="Index" class="apple-btn apple-btn-outline">Hủy</a>
+        </div>
+    </div>
+</div>

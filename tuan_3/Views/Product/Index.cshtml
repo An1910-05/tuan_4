@@ -1,0 +1,53 @@
+@model IEnumerable<Product>
+@using tuan_3.Utility
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    bool isAdmin = User.IsInRole(SD.Role_Admin);
+}
+
+<h1 class="apple-page-title">Sản phẩm.</h1>
+<p class="apple-page-subtitle">Tất cả sản phẩm trong cửa hàng</p>
+
+@if (isAdmin)
+{
+    <div style="text-align:right; margin-bottom:24px;">
+        <a asp-action="Add" class="blob-btn blob-btn--green">+ Thêm sản phẩm mới</a>
+    </div>
+}
+
+<table class="apple-table">
+    <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Mô tả</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" class="product-img-thumb" />
+                    }
+                </td>
+                <td style="font-weight:600;">@product.Name</td>
+                <td>@product.Price.ToString("N0") ₫</td>
+                <td style="color:#86868b;">@product.Description</td>
+                <td style="white-space:nowrap;">
+                    <a asp-action="Display" asp-route-id="@product.Id" class="blob-btn blob-btn--blue blob-btn--sm">Chi tiết</a>
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Update" asp-route-id="@product.Id" class="blob-btn blob-btn--dark blob-btn--sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@product.Id" class="blob-btn blob-btn--red blob-btn--sm">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

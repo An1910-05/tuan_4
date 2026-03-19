@@ -1,0 +1,29 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Thêm danh mục";
+}
+
+<div class="apple-form-card">
+    <h2>Thêm danh mục</h2>
+    <p class="apple-form-subtitle">Tạo danh mục sản phẩm mới</p>
+
+    <form asp-action="Add" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="apple-input-group">
+            <label asp-for="Name" class="apple-input-label">Tên danh mục</label>
+            <input asp-for="Name" class="apple-input" placeholder="Nhập tên danh mục" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="apple-btn-group">
+            <button type="submit" class="blob-btn blob-btn--blue">Thêm danh mục</button>
+            <a asp-action="Index" class="blob-btn blob-btn--gray">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
